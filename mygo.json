@@ -1,0 +1,7 @@
+{
+  "name": "Laravel Go + MyGo",
+  "slug": "laravel-mygo-inertia",
+  "identifier": "com.example.laravelmygoinertia",
+  "resourcesExclude": ["build", "css", "js", "views"],
+  "version": "0.1.0"
+}

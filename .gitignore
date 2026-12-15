@@ -1,0 +1,10 @@
+/.amp/
+/app
+/app.exe
+/node_modules/
+/resources/build/
+/storage/
+/dist/
+/.mygo/
+mygo-update*.key
+.env
