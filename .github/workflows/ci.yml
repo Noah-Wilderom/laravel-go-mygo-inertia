@@ -16,12 +16,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest]
-        check: [lint, test, security]
         include:
-          - { os: windows-latest, check: test }
-          - { os: macos-latest, check: test }
-    name: ${{ matrix.check }} (${{ matrix.os }})
+          - { os: ubuntu-latest, check: lint, platform: Linux }
+          - { os: ubuntu-latest, check: security, platform: Linux }
+          - { os: ubuntu-latest, check: test, platform: Linux }
+          - { os: windows-latest, check: test, platform: Windows }
+          - { os: macos-latest, check: test, platform: macOS }
+    name: ${{ matrix.check }} (${{ matrix.platform }})
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
