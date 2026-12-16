@@ -11,13 +11,17 @@ permissions:
 
 jobs:
   checks:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
+        os: [ubuntu-latest]
         check: [lint, test, security]
-    name: ${{ matrix.check }}
+        include:
+          - { os: windows-latest, check: test }
+          - { os: macos-latest, check: test }
+    name: ${{ matrix.check }} (${{ matrix.os }})
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -45,8 +49,11 @@ jobs:
       - name: Run feature tests with race detection
         if: matrix.check == 'test'
         run: go test -race ./...
-      - name: Render React and visit the welcome page in MyGo
-        if: matrix.check == 'test'
+      - name: Render React and visit the welcome page in WebView2 or WKWebView
+        if: matrix.check == 'test' && runner.os != 'Linux'
+        run: go test -tags webview -count=1 -timeout 60s -v .
+      - name: Render React and visit the welcome page in WebKitGTK
+        if: matrix.check == 'test' && runner.os == 'Linux'
         env:
           WEBKIT_DISABLE_DMABUF_RENDERER: '1'
         run: |
